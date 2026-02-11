@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi tesoro precioso</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: "Nunito", sans-serif;
+    background: linear-gradient(180deg, #fff1f7, #f0f7ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    transition: background 0.6s ease;
+}
+
+/* Fondo decorativo */
+.background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.background span {
+    position: absolute;
+    font-size: 42px;
+    opacity: 0.18;
+}
+
+/* Tarjeta */
+.card {
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 26px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    width: 360px;
+    text-align: center;
+    z-index: 2;
+    transition: background 0.6s ease, color 0.6s ease;
+}
+
+h1 {
+    font-size: 22px;
+    color: #6b5ca5;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Botones */
+button {
+    background: #f6b6d2;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 18px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 6px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background: #f29ac0;
+}
+
+/* Estado rojo */
+.red {
+    background: #d94a4a;
+}
+
+.red p,
+.red h1 {
+    color: #fff;
+}
+
+.red button {
+    background: #ffffff;
+    color: #d94a4a;
+}
+
+/* Estado final feliz */
+.happy {
+    background: linear-gradient(180deg, #fff6fb, #f3f0ff);
+}
+
+.happy p {
+    font-size: 18px;
+    color: #6b5ca5;
+}
+</style>
+</head>
+<meta property="og:title" content="Para mi tesoro precioso 💖">
+<meta property="og:description" content="Tengo algo que preguntarte 🌙☀️">
+<meta property="og:image" content="https://cottito.github.io/san-valentin/01.png">
+
+<body>
+
+<div class="background">
+    <span style="top:10%; left:15%">🌙</span>
+    <span style="top:20%; right:20%">☀️</span>
+    <span style="bottom:15%; left:10%">☀️</span>
+    <span style="bottom:20%; right:15%">🌙</span>
+    <span style="top:50%; left:5%">🌙</span>
+    <span style="top:60%; right:5%">☀️</span>
+</div>
+
+<div class="card" id="card">
+    <h1>Para mí tesoro precioso</h1>
+    <p id="text">Hola carambola</p>
+    <div id="buttons">
+        <button onclick="step1()">???</button>
+    </div>
+</div>
+
+<script>
+const textsNo = [
+    "Dí que sí",
+    "Ándale",
+    "Cómo que no",
+    "YAPOOO",
+    "Con que así estamos",
+    "OKAY",
+    "Mentira, te amo",
+    "ACEPTA AUTISTA",
+    "Puedo estar aquí todo el día, ¿sabes?",
+    "Hasta me gusta este espacio, es súper cuadrado",
+    "Si no quieres, me vale piko q tú y yo estamos como uña y carne",
+    "COMO UÑA Y CARNE BEBÉ",
+    "PARA",
+    "SIEMPRE",
+    "PARA SIEMPREEEEEEEEEE"
+];
+
+let noIndex = 0;
+
+function step1() {
+    document.getElementById("text").innerText =
+        "Te vengo a dar este pequeño detallito para que luego no digas que no parecemos esposos o un matrimonio lavanda, LEBANESE";
+
+    document.getElementById("buttons").innerHTML =
+        `<button onclick="step2()">Ok gay</button>`;
+}
+
+function step2() {
+    document.getElementById("text").innerText =
+        "Estoy un poco encima de la situación, pero me gustaría preguntarte con antelación, así que... Sin irme por las ramas, por suerte";
+
+    document.getElementById("buttons").innerHTML =
+        `<button onclick="step3()">...</button>`;
+}
+
+function step3() {
+    document.getElementById("text").innerText =
+        "¿Quieres ser mi San Valentín?";
+
+    document.getElementById("buttons").innerHTML = `
+        <button onclick="yes()">SÍ</button>
+        <button onclick="no()">No mejor no</button>
+    `;
+}
+
+function yes() {
+    const card = document.getElementById("card");
+    card.classList.remove("red");
+    card.classList.add("happy");
+
+    document.getElementById("text").innerText =
+        "WAHOOO WAHOOOO 🌙☀️\n\nTengamos una cita de esposos de 50 años 💖";
+
+    document.getElementById("buttons").innerHTML = "";
+}
+
+function no() {
+    const card = document.getElementById("card");
+    card.classList.remove("happy");
+    card.classList.add("red");
+
+    document.getElementById("text").innerText =
+        "Eso es mentira";
+
+    document.getElementById("buttons").innerHTML = `
+        <button onclick="queNo()">QUE NO</button>
+        <button onclick="step3()">Bueno va</button>
+    `;
+}
+
+function queNo() {
+    document.getElementById("text").innerText =
+        textsNo[noIndex % textsNo.length];
+    noIndex++;
+}
+</script>
+
+</body>
+</html>
